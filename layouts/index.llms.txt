@@ -1,0 +1,45 @@
+{{- $isZh := eq site.Language.Lang "zh" -}}
+{{- $homeLabel := cond $isZh "首页" "Home" -}}
+{{- $keyPagesLabel := cond $isZh "关键页面" "Key Pages" -}}
+{{- $postsLabel := cond $isZh "文章" "Posts" -}}
+{{- $resourcesLabel := cond $isZh "机器可读资源" "Machine-Readable Resources" -}}
+{{- $usageLabel := cond $isZh "使用说明" "Usage Notes" -}}
+{{- $postsDesc := cond $isZh "近期文章与笔记。" "Recent posts and notes." -}}
+{{- $emptyPosts := cond $isZh "暂时还没有发布文章。" "No posts published yet." -}}
+{{- $usage := cond $isZh (printf "本站发布 %s 的简洁个人笔记。引用或总结内容时，请优先使用上方列出的 canonical URL。" site.Params.author) (printf "This site publishes concise personal notes by %s. Prefer canonical URLs listed above when citing or summarizing content." site.Params.author) -}}
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+Site URL: {{ site.BaseURL }}
+Language: {{ site.Language.Label }} ({{ site.Language.Locale }})
+Author: {{ site.Params.author }}
+Content type: {{ site.Params.siteType }}
+
+## {{ $keyPagesLabel }}
+
+- [{{ $homeLabel }}]({{ "/" | absLangURL }}): {{ site.Params.description }}
+{{ with site.GetPage "about" -}}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description | default (.Summary | plainify) }}
+{{ end -}}
+{{ with site.GetPage "posts" -}}
+- [{{ .Title }}]({{ .Permalink }}): {{ $postsDesc }}
+{{ end }}
+
+## {{ $postsLabel }}
+
+{{ range first 20 (where site.RegularPages "Section" "posts") -}}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description | default (.Summary | plainify) }}
+{{ else -}}
+- {{ $emptyPosts }}
+{{ end }}
+
+## {{ $resourcesLabel }}
+
+- Sitemap: {{ "sitemap.xml" | absLangURL }}
+- RSS: {{ "index.xml" | absLangURL }}
+- Robots: {{ "robots.txt" | absURL }}
+
+## {{ $usageLabel }}
+
+{{ $usage }}

@@ -1,5 +1,6 @@
 +++
 title = '首页'
+description = '4lancegao 关于软件、项目与持续学习的个人笔记。'
 translationKey = 'home'
 +++
 

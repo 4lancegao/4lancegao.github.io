@@ -1,6 +1,7 @@
 +++
 title = '关于'
 description = '关于 4lancegao 博客'
+keywords = ['关于 4lancegao', '个人博客']
 translationKey = 'about'
 +++
 

@@ -3,10 +3,15 @@ title = '4lancegao Blog'
 copyright = '© 4lancegao'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
 
 [params]
   description = 'Notes on software, building, and learning in public.'
   author = '4lancegao'
+  siteType = 'Blog'
+  keywords = ['4lancegao', 'software engineering', 'programming', 'Hugo', 'personal blog']
+  themeColor = '#0f766e'
+  ogLocale = 'en_US'
   heroEyebrow = 'Personal notes'
   heroTitle = 'Thoughtful notes from 4lancegao.'
   latestPosts = 'Latest Posts'
@@ -23,6 +28,18 @@ defaultContentLanguageInSubdir = false
 
 [permalinks]
   posts = '/posts/:slug/'
+
+[outputs]
+  home = ['HTML', 'RSS', 'SITEMAP', 'LLMS']
+  section = ['HTML', 'RSS']
+  taxonomy = ['HTML', 'RSS']
+  term = ['HTML', 'RSS']
+
+[outputFormats.LLMS]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+  notAlternative = true
 
 [taxonomies]
   tag = 'tags'
@@ -49,6 +66,10 @@ defaultContentLanguageInSubdir = false
     [languages.zh.params]
       description = '关于软件、构建与持续学习的个人笔记。'
       author = '4lancegao'
+      siteType = '博客'
+      keywords = ['4lancegao', '软件工程', '编程', 'Hugo', '个人博客']
+      themeColor = '#0f766e'
+      ogLocale = 'zh_CN'
       heroEyebrow = '个人笔记'
       heroTitle = '来自 4lancegao 的思考与记录。'
       latestPosts = '最新文章'

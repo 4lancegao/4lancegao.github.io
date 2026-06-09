@@ -1,6 +1,7 @@
 +++
 title = 'About'
 description = 'About 4lancegao Blog'
+keywords = ['about 4lancegao', 'personal blog']
 translationKey = 'about'
 +++
 

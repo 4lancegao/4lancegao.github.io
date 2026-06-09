@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}
+Sitemap: {{ "zh/sitemap.xml" | absURL }}
+LLMs: {{ "llms.txt" | absURL }}

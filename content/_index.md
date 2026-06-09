@@ -1,5 +1,6 @@
 +++
 title = 'Home'
+description = 'Personal notes from 4lancegao on software, projects, and learning in public.'
 translationKey = 'home'
 +++
 

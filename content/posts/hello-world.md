@@ -5,6 +5,7 @@ draft = false
 slug = 'hello-hugo'
 description = 'The first post on 4lancegao Blog.'
 tags = ['hugo', 'blog']
+keywords = ['Hugo blog', 'GitHub Pages', 'static site']
 translationKey = 'hello-hugo'
 +++
 
