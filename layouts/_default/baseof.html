@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.Language.Locale | default "en" }}">
+<html lang="{{ site.Language.Locale | default .Site.Language.Lang }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,14 +10,19 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} home">
+      <a class="brand" href="{{ "/" | relLangURL }}" aria-label="{{ site.Title }} home">
         <span class="brand-mark">4</span>
         <span>{{ site.Title }}</span>
       </a>
       <nav class="nav" aria-label="Primary navigation">
-        <a href="{{ "/" | relURL }}">Home</a>
-        <a href="{{ "/posts/" | relURL }}">Posts</a>
-        <a href="{{ "/about/" | relURL }}">About</a>
+        <a href="{{ "/" | relLangURL }}">{{ site.Params.nav.home }}</a>
+        <a href="{{ "/posts/" | relLangURL }}">{{ site.Params.nav.posts }}</a>
+        <a href="{{ "/about/" | relLangURL }}">{{ site.Params.nav.about }}</a>
+      </nav>
+      <nav class="language-switcher" aria-label="Language switcher">
+        {{ range .AllTranslations }}
+          <a class="{{ if eq .Lang $.Lang }}active{{ end }}" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}">{{ .Language.Label }}</a>
+        {{ end }}
       </nav>
     </header>
     <main>
@@ -25,7 +30,7 @@
     </main>
     <footer class="site-footer">
       <span>{{ site.Copyright }}</span>
-      <span>Built with Hugo.</span>
+      <span>{{ site.Params.builtWith }}</span>
     </footer>
   </body>
 </html>

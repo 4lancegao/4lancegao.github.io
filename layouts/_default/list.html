@@ -1,26 +1,26 @@
 {{ define "main" }}
   {{ if .IsHome }}
     <section class="hero">
-      <p class="eyebrow">Personal notes</p>
-      <h1>Thoughtful notes from 4lancegao.</h1>
-      <p>{{ .Content }}</p>
+      <p class="eyebrow">{{ site.Params.heroEyebrow }}</p>
+      <h1>{{ site.Params.heroTitle }}</h1>
+      <div class="hero-copy">{{ .Content }}</div>
     </section>
     <section class="section">
       <div class="section-heading">
-        <h2>Latest Posts</h2>
-        <a href="{{ "/posts/" | relURL }}">View all</a>
+        <h2>{{ site.Params.latestPosts }}</h2>
+        <a href="{{ "/posts/" | relLangURL }}">{{ site.Params.viewAll }}</a>
       </div>
       <div class="post-list">
         {{ range first 6 (where site.RegularPages "Section" "posts") }}
           <article class="post-row">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormatShort }}</time>
             <div>
               <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
               <p>{{ .Description | default .Summary }}</p>
             </div>
           </article>
         {{ else }}
-          <p>No posts yet.</p>
+          <p>{{ site.Params.noPosts }}</p>
         {{ end }}
       </div>
     </section>
@@ -32,14 +32,14 @@
       <div class="post-list">
         {{ range .Pages }}
           <article class="post-row">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormatShort }}</time>
             <div>
               <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
               <p>{{ .Description | default .Summary }}</p>
             </div>
           </article>
         {{ else }}
-          <p>No posts yet.</p>
+          <p>{{ site.Params.noPosts }}</p>
         {{ end }}
       </div>
     </section>

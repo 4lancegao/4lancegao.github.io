@@ -5,6 +5,7 @@ draft = false
 slug = 'hello-hugo'
 description = 'The first post on 4lancegao Blog.'
 tags = ['hugo', 'blog']
+translationKey = 'hello-hugo'
 +++
 
 This is the first post on 4lancegao Blog.

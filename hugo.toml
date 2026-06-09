@@ -1,11 +1,25 @@
 baseURL = 'https://4lancegao.github.io/'
-locale = 'en-us'
 title = '4lancegao Blog'
 copyright = '© 4lancegao'
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
 
 [params]
   description = 'Notes on software, building, and learning in public.'
   author = '4lancegao'
+  heroEyebrow = 'Personal notes'
+  heroTitle = 'Thoughtful notes from 4lancegao.'
+  latestPosts = 'Latest Posts'
+  viewAll = 'View all'
+  noPosts = 'No posts yet.'
+  builtWith = 'Built with Hugo.'
+  dateFormatShort = 'Jan 2, 2006'
+  dateFormatLong = 'January 2, 2006'
+
+  [params.nav]
+    home = 'Home'
+    posts = 'Posts'
+    about = 'About'
 
 [permalinks]
   posts = '/posts/:slug/'
@@ -17,3 +31,34 @@ copyright = '© 4lancegao'
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
+[languages]
+  [languages.en]
+    locale = 'en-us'
+    label = 'English'
+    weight = 1
+    title = '4lancegao Blog'
+
+  [languages.zh]
+    locale = 'zh-cn'
+    label = '中文'
+    weight = 2
+    title = '4lancegao 博客'
+    copyright = '© 4lancegao'
+
+    [languages.zh.params]
+      description = '关于软件、构建与持续学习的个人笔记。'
+      author = '4lancegao'
+      heroEyebrow = '个人笔记'
+      heroTitle = '来自 4lancegao 的思考与记录。'
+      latestPosts = '最新文章'
+      viewAll = '查看全部'
+      noPosts = '还没有文章。'
+      builtWith = '由 Hugo 构建。'
+      dateFormatShort = '2006-01-02'
+      dateFormatLong = '2006 年 1 月 2 日'
+
+      [languages.zh.params.nav]
+        home = '首页'
+        posts = '文章'
+        about = '关于'

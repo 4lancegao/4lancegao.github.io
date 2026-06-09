@@ -1,10 +1,10 @@
 {{ define "main" }}
   <article class="article">
     <header class="article-header">
-      <p class="eyebrow">{{ .Section | default "Page" }}</p>
+      <p class="eyebrow">{{ with .CurrentSection }}{{ .Title }}{{ else }}{{ .Section | default "Page" }}{{ end }}</p>
       <h1>{{ .Title }}</h1>
       {{ if .Date }}
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormatLong }}</time>
       {{ end }}
     </header>
     <div class="content">
