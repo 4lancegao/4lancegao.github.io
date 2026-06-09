@@ -1,0 +1,19 @@
+baseURL = 'https://4lancegao.github.io/'
+locale = 'en-us'
+title = '4lancegao Blog'
+copyright = '© 4lancegao'
+
+[params]
+  description = 'Notes on software, building, and learning in public.'
+  author = '4lancegao'
+
+[permalinks]
+  posts = '/posts/:slug/'
+
+[taxonomies]
+  tag = 'tags'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

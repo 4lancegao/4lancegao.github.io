@@ -1,0 +1,47 @@
+{{ define "main" }}
+  {{ if .IsHome }}
+    <section class="hero">
+      <p class="eyebrow">Personal notes</p>
+      <h1>Thoughtful notes from 4lancegao.</h1>
+      <p>{{ .Content }}</p>
+    </section>
+    <section class="section">
+      <div class="section-heading">
+        <h2>Latest Posts</h2>
+        <a href="{{ "/posts/" | relURL }}">View all</a>
+      </div>
+      <div class="post-list">
+        {{ range first 6 (where site.RegularPages "Section" "posts") }}
+          <article class="post-row">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <div>
+              <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              <p>{{ .Description | default .Summary }}</p>
+            </div>
+          </article>
+        {{ else }}
+          <p>No posts yet.</p>
+        {{ end }}
+      </div>
+    </section>
+  {{ else }}
+    <section class="page-title">
+      <h1>{{ .Title }}</h1>
+    </section>
+    <section class="section">
+      <div class="post-list">
+        {{ range .Pages }}
+          <article class="post-row">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <div>
+              <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+              <p>{{ .Description | default .Summary }}</p>
+            </div>
+          </article>
+        {{ else }}
+          <p>No posts yet.</p>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+{{ end }}
